@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PHOENIXES — Complete Packaging Solutions</title>
+<style>
+  :root{
+    --bg:#f4f0ea;
+    --paper:#fbf8f3;
+    --ink:#171513;
+    --muted:#77706a;
+    --brand:#6f513f;
+    --brand-deep:#3c2c23;
+    --line:#d9d0c6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;z-index:20;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(251,248,243,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(120,100,80,.08)}
+  .brand{font-weight:800;letter-spacing:.16em;font-size:14px}
+  .navlinks{display:flex;gap:28px;font-size:13px;color:#4a443f}
+  .cta{padding:11px 16px;border-radius:999px;background:var(--ink);color:white}
+
+  section{position:relative}
+  .hero{min-height:100vh;padding:18vh 5vw 8vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:end;gap:5vw;background:linear-gradient(180deg,var(--paper),#efe8df)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);margin-bottom:22px}
+  .hero h1{font-size:clamp(64px,9vw,150px);line-height:.84;margin:0;max-width:900px;font-weight:800;letter-spacing:-.07em}
+  .hero h1 span{display:block}
+  .hero-copy{max-width:520px;padding-bottom:18px}
+  .hero-copy p{font-size:clamp(18px,2vw,28px);line-height:1.35;color:#514a44;margin:0 0 30px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+  .btn.primary{background:var(--brand);color:white;border-color:var(--brand)}
+  .scrollhint{position:absolute;bottom:26px;left:5vw;font-size:12px;color:#7d756f;letter-spacing:.12em;text-transform:uppercase}
+
+  .story{background:#11100f;color:white}
+  .story-wrap{min-height:460vh;position:relative}
+  .sticky{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;align-items:center;padding:10vh 5vw}
+  .story-index{align-self:start;padding-top:3vh;color:#8f8378;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .story-stage{position:relative;height:70vh;display:flex;align-items:center}
+  .story-line{position:absolute;inset:auto 0;opacity:0;transform:translateY(28px) scale(.985);transition:opacity .6s ease,transform .6s ease}
+  .story-line.active{opacity:1;transform:translateY(0) scale(1)}
+  .story-line h2{font-size:clamp(54px,8vw,128px);line-height:.92;margin:0 0 24px;letter-spacing:-.065em;max-width:1000px}
+  .story-line p{max-width:620px;font-size:clamp(18px,2vw,28px);line-height:1.45;color:#bdb4ad;margin:0}
+  .accent{color:#b88c6e}
+
+  .system{padding:14vh 5vw 10vh;background:var(--bg)}
+  .section-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:5vw;margin-bottom:70px}
+  .section-head h2{font-size:clamp(48px,7vw,110px);line-height:.95;margin:0;letter-spacing:-.06em}
+  .section-head p{font-size:clamp(18px,2vw,26px);line-height:1.5;color:#5d5550;max-width:670px;margin:10px 0 0}
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #bfb5aa;border-bottom:1px solid #bfb5aa}
+  .flow-item{padding:30px 18px 34px;min-height:210px;border-right:1px solid #bfb5aa;transition:.25s ease}
+  .flow-item:last-child{border-right:0}
+  .flow-item:hover{background:#e9dfd4}
+  .num{font-size:12px;letter-spacing:.16em;color:var(--brand)}
+  .flow-item h3{font-size:26px;margin:54px 0 10px}
+  .flow-item p{font-size:14px;line-height:1.55;color:#685f59;margin:0}
+
+  .solution{padding:14vh 5vw;background:#1a1715;color:white}
+  .solution-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center}
+  .solution h2{font-size:clamp(56px,8vw,124px);line-height:.9;margin:0;letter-spacing:-.065em}
+  .solution h2 .small{display:block;font-size:.28em;letter-spacing:.08em;text-transform:uppercase;color:#a68f80;margin-bottom:18px}
+  .diagram{aspect-ratio:1/1;border:1px solid #3f3935;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at center,#2b2521 0,#1a1715 62%)}
+  .diagram .core{width:34%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--brand);font-weight:700;text-align:center;padding:20px}
+  .orbit{position:absolute;font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:#c9beb6}
+  .o1{top:9%;left:50%;transform:translateX(-50%)} .o2{right:4%;top:47%} .o3{bottom:9%;left:50%;transform:translateX(-50%)} .o4{left:4%;top:47%}
+
+  .products{padding:12vh 5vw;background:var(--paper)}
+  .products-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:46px;gap:30px}
+  .products h2{font-size:clamp(46px,6vw,92px);margin:0;letter-spacing:-.055em}
+  .products-top p{max-width:460px;color:#625a55;line-height:1.5}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{min-height:430px;background:#e9e0d6;position:relative;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+  .machine{position:absolute;right:-8%;bottom:13%;width:70%;height:48%;border-radius:28px;background:linear-gradient(145deg,#dedad5,#98928c 45%,#e9e7e4 62%,#85807a);box-shadow:0 18px 45px rgba(0,0,0,.14);transform:skewY(-4deg)}
+  .card:nth-child(2){background:#d8d0c8}.card:nth-child(3){background:#c9b6a9}
+  .card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6c5a4e;position:relative;z-index:2}
+  .card h3{font-size:34px;margin:0;position:relative;z-index:2;max-width:70%}
+
+  .final{min-height:85vh;display:flex;align-items:flex-end;padding:12vh 5vw;background:var(--brand-deep);color:white}
+  .final h2{font-size:clamp(64px,10vw,154px);line-height:.85;margin:0;letter-spacing:-.07em;max-width:1100px}
+  .final p{font-size:18px;color:#d8c7bc;max-width:520px;line-height:1.5;margin:34px 0}
+  .final .btn{border-color:#795f50}.final .btn.primary{background:#f2e7dd;color:#2d211b;border-color:#f2e7dd}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    .navlinks{display:none}.hero,.sticky,.section-head,.solution-grid{grid-template-columns:1fr}.hero{align-items:center;padding-top:16vh}.hero-copy{padding-bottom:50px}.sticky{padding-top:14vh}.story-index{display:none}.flow{grid-template-columns:1fr}.flow-item{border-right:0;border-bottom:1px solid #bfb5aa}.cards{grid-template-columns:1fr}.products-top{align-items:start;flex-direction:column}.diagram{max-width:560px;margin:auto}
+  }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="brand">PHOENIXES</div>
+  <nav class="navlinks"><a href="#story">Solutions</a><a href="#system">Process</a><a href="#products">Products</a><a href="#contact">About</a></nav>
+  <a class="cta" href="#contact">Talk to us</a>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow reveal">Complete Packaging Solutions</div>
+    <h1 class="reveal"><span>Beyond</span><span>Machines.</span></h1>
+  </div>
+  <div class="hero-copy reveal">
+    <p>從產品、包材、設備到導入與售後，我們規劃的不只是機器，而是一套真正能落地的包裝方案。</p>
+    <div class="hero-actions"><a class="btn primary" href="#story">Explore the solution ↓</a><a class="btn" href="#products">View products</a></div>
+  </div>
+  <div class="scrollhint">Scroll to discover</div>
+</section>
+
+<section class="story" id="story">
+  <div class="story-wrap" id="storyWrap">
+    <div class="sticky">
+      <div class="story-index">PHOENIXES / Packaging Story</div>
+      <div class="story-stage">
+        <article class="story-line active"><h2>Your <span class="accent">product</span> comes first.</h2><p>每一個包裝方案，都從理解你的產品開始。保存條件、販售方式、產量與實際使用情境，決定後面的每一步。</p></article>
+        <article class="story-line"><h2>Then comes the <span class="accent">package.</span></h2><p>容器、膜材、封口方式與外觀，不只是包裝外殼，而是產品品質、效率與消費體驗的一部分。</p></article>
+        <article class="story-line"><h2>Choose the right <span class="accent">machine.</span></h2><p>我們不是從「哪台機器要賣」開始，而是從你的需求反推最適合的設備、產能與流程。</p></article>
+        <article class="story-line"><h2>Make it work in <span class="accent">production.</span></h2><p>從測試、導入到實際生產，我們把設備、包材與現場流程整合成可以真正運作的系統。</p></article>
+        <article class="story-line"><h2>And stay with you <span class="accent">after.</span></h2><p>耗材供應、維護與售後服務不是句點。包裝開始運轉之後，才是長期合作真正開始的地方。</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="system" id="system">
+  <div class="section-head reveal">
+    <div><div class="eyebrow">From idea to production</div><h2>One process.<br/>One partner.</h2></div>
+    <p>把複雜的包裝問題拆成清楚的五個步驟。封王從前期規劃一路陪到設備導入與後續服務，讓客戶不用自己拼湊不同供應商。</p>
+  </div>
+  <div class="flow reveal">
+    <div class="flow-item"><div class="num">01 / CONSULT</div><h3>了解需求</h3><p>產品、保存、產能、販售模式與現場條件。</p></div>
+    <div class="flow-item"><div class="num">02 / PLAN</div><h3>規劃方案</h3><p>容器、膜材、設備與包裝方式整合評估。</p></div>
+    <div class="flow-item"><div class="num">03 / TEST</div><h3>實際測試</h3><p>以真實產品與材料確認封裝與穩定性。</p></div>
+    <div class="flow-item"><div class="num">04 / IMPLEMENT</div><h3>導入生產</h3><p>設備配置、操作流程與實際產線導入。</p></div>
+    <div class="flow-item"><div class="num">05 / SUPPORT</div><h3>持續支援</h3><p>耗材、維護、技術與售後長期支援。</p></div>
+  </div>
+</section>
+
+<section class="solution">
+  <div class="solution-grid reveal">
+    <div><div class="eyebrow">More than equipment</div><h2><span class="small">The complete system</span>One complete<br/>packaging solution.</h2></div>
+    <div class="diagram"><div class="core">PHOENIXES<br/>SOLUTION</div><div class="orbit o1">MATERIAL</div><div class="orbit o2">MACHINE</div><div class="orbit o3">SUPPORT</div><div class="orbit o4">PLANNING</div></div>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div class="products-top reveal"><h2>Built around<br/>your application.</h2><p>產品只是方案的一部分。網站後續可再依 Ready Meal、Sauce、Central Kitchen、Beverage 等應用情境導向適合的設備與包材。</p></div>
+  <div class="cards reveal">
+    <article class="card"><div class="tag">01 / Tray Sealing</div><div class="machine"></div><h3>Ready Meal Packaging</h3></article>
+    <article class="card"><div class="tag">02 / Flexible Packaging</div><div class="machine"></div><h3>Sauce & Portion Packaging</h3></article>
+    <article class="card"><div class="tag">03 / Beverage Systems</div><div class="machine"></div><h3>Beverage Production</h3></article>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="reveal">
+    <div class="eyebrow" style="color:#c6a894">PHOENIXES</div>
+    <h2>Your packaging.<br/>Our solution.</h2>
+    <p>從第一個需求，到真正上線生產，再到之後每一次包裝。讓封王成為你的包裝方案夥伴。</p>
+    <div class="hero-actions"><a class="btn primary" href="#">Start a conversation</a><a class="btn" href="#products">Explore solutions</a></div>
+  </div>
+</section>
+
+<script>
+  const io = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const wrap=document.getElementById('storyWrap');
+  const lines=[...document.querySelectorAll('.story-line')];
+  function updateStory(){
+    const r=wrap.getBoundingClientRect();
+    const scrollable=wrap.offsetHeight-window.innerHeight;
+    const passed=Math.min(Math.max(-r.top,0),scrollable);
+    const p=scrollable?passed/scrollable:0;
+    const idx=Math.min(lines.length-1,Math.floor(p*lines.length));
+    lines.forEach((l,i)=>l.classList.toggle('active',i===idx));
+  }
+  window.addEventListener('scroll',updateStory,{passive:true});
+  updateStory();
+</script>
+</body>
+</html>
