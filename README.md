@@ -10,9 +10,17 @@
 - 故事主線：Understand → Plan → Test → Implement → Support
 - 響應式手機版與 `prefers-reduced-motion` 支援
 
+## v0.2 Phoenixes 企業色測試
+
+- 首頁由大地色改為白、淡綠灰與深綠色系
+- 正式企業綠 `#48A838` 保留於 CTA、關鍵字與品牌焦點
+- 大面積區塊使用低彩度延伸色，避免整頁過度鮮綠
+- Hero、Solution 與結尾 CTA 使用克制的同色系漸層
+- Logo 正式色不因網站延伸配色而修改
+
 ## 開啟方式
 
-直接開啟 `phoenixes_homepage_concept.html` 即可預覽。這是概念版本，下一版可替換為封王實際 Logo、企業色、機器與產品照片。
+直接開啟 `index.html` 即可預覽目前版本。`phoenixes_homepage_concept.html` 保留為最初的大地色概念版。
 
 ## 版本規則
 
@@ -24,4 +32,4 @@ v0.2  實際品牌素材與文案調整
 v0.3  Solutions / Products 內容架構
 ```
 
-目前 GitHub remote 尚未設定；待指定 Repository 網址後，再加入 remote 並推送版本。
+GitHub Repository：`phmktgood-tech/phoenixes-website-redesign`。
